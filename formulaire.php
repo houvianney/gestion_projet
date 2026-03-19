@@ -70,6 +70,7 @@ if (isset($_GET['statut'])) {
                 }
                 ?>
             </select>
+            
         </div>
 
         <div class="form-buttons">

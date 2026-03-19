@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : mer. 18 mars 2026 à 22:32
+-- Généré le : jeu. 19 mars 2026 à 09:08
 -- Version du serveur : 9.1.0
 -- Version de PHP : 8.2.26
 
@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS `localite` (
 --
 
 INSERT INTO `localite` (`codLocalite`, `nomLocalite`) VALUES
-('LO1', 'Localité de Parakou');
+('LO1', 'Localité de Parakou'),
+('LO2', 'cotonou');
 
 -- --------------------------------------------------------
 
@@ -53,8 +54,9 @@ CREATE TABLE IF NOT EXISTS `projet` (
   `nomProjet` varchar(250) COLLATE utf8mb4_unicode_ci NOT NULL,
   `dateLancement` date NOT NULL,
   `duree` decimal(10,0) NOT NULL,
-  `codLocalite` int NOT NULL,
-  PRIMARY KEY (`codeProjet`)
+  `codLocalite` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`codeProjet`),
+  KEY `fk2` (`codLocalite`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -62,7 +64,7 @@ CREATE TABLE IF NOT EXISTS `projet` (
 --
 
 INSERT INTO `projet` (`codeProjet`, `nomProjet`, `dateLancement`, `duree`, `codLocalite`) VALUES
-('PRO1', 'Projet 1', '2026-03-18', 17, 0);
+('PRO1', 'Projet 1', '2026-03-19', 1, 'LO1');
 
 -- --------------------------------------------------------
 
@@ -83,6 +85,12 @@ CREATE TABLE IF NOT EXISTS `suivi` (
 --
 -- Contraintes pour les tables déchargées
 --
+
+--
+-- Contraintes pour la table `projet`
+--
+ALTER TABLE `projet`
+  ADD CONSTRAINT `fk2` FOREIGN KEY (`codLocalite`) REFERENCES `localite` (`codLocalite`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 
 --
 -- Contraintes pour la table `suivi`
